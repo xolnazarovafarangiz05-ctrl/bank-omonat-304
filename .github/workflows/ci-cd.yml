@@ -1,0 +1,19 @@
+﻿name: Bank CI CD
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check Python syntax
+        run: python -m py_compile monolith/app.py interest_api/main.py
+      - name: Deploy to Render
+        if: env.RENDER_HOOK != ''
+        env:
+          RENDER_HOOK: ${{ secrets.RENDER_HOOK }}
+        run: curl -fsS -X POST "$RENDER_HOOK"

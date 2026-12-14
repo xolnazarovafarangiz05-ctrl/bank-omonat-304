@@ -1,0 +1,15 @@
+﻿services:
+  interest-api:
+    build: ./interest_api
+    ports:
+      - "8001:8001"
+  monolith:
+    build: ./monolith
+    ports:
+      - "8000:8000"
+    environment:
+      - INTEREST_API_URL=http://interest-api:8001
+      - DATABASE_URL=sqlite:///bank.db
+      - SECRET_KEY=mening_maxfiy_kalitim_304
+    depends_on:
+      - interest-api
